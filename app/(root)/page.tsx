@@ -6,7 +6,7 @@ export default function Home() {
   return (
    <>
       <BookOverview createdAt={null} {...sampleBooks[0]} />
-      <BookList title="Latest Books" books={sampleBooks} containerClassName="mt-28" />
+      <BookList title="Latest Books" books={sampleBooks as Book[]} containerClassName="mt-28" />
    </>
   );
 }
