@@ -59,7 +59,8 @@ export function AuthForm<T extends FieldValues>({ type, schema, defaultValues, o
                 return (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor={name}>{labels[name] ?? name}</FieldLabel>
-                    {isFile ? (<FileUpload type="image" accept="image/*" placeholder="Upload a file" folder="ids" variant="dark" onFileChange={field.onChange}/>) 
+                    {isFile ? 
+                    (<FileUpload type="image" accept="image/*" placeholder="Upload a file" folder="ids" variant="dark" onFileChange={field.onChange}/>)
                       : (<Input required type={ FIELD_TYPES[field.name as keyof typeof FIELD_TYPES] }{...field} className="form-input"/>)
                     }
                     {fieldState.invalid && (<FieldError errors={[fieldState.error]} />)}

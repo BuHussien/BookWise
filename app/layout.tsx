@@ -1,3 +1,4 @@
+import { Toaster } from "@/components/ui/toast"
 import { ReactNode } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -28,6 +29,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
     <html lang="en">
         <body className={`${ibmPlexSans.className} ${bebasNeue.variable} antialiased`}>
           {children}
+          <Toaster />
         </body>
     </html>
   );
