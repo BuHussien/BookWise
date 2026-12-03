@@ -4,14 +4,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Session } from "next-auth";
+import Avatar from "@/components/Avatar";
 
-const Header = () => {
+const Header = ({ session }: { session: Session }) => {
   const pathname = usePathname();
 
   return (
     <header className="my-10 flex items-center justify-between gap-5">
       <Link href="/">
-        <Image src="/icons/logo.svg" width={40} height={40} alt="site-logo" />
+        <Image src="/icons/logo.svg" width={40} height={40} alt="site-logo" className="w-10 h-auto" />
       </Link>
 
       <ul className="flex flex-row items-center gap-8">
@@ -26,7 +28,11 @@ const Header = () => {
             library
           </Link>
         </li>
-
+        <li>
+          <Link href="/my-profile">
+            <Avatar name={session?.user?.name || ""} />
+          </Link>
+        </li>
       </ul>
     </header>
   );
