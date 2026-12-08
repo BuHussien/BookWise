@@ -67,15 +67,6 @@ interface BorrowBookParams {
   userId: string;
 }
 
-interface PageProps {
-  searchParams: Promise<{
-    query?: string;
-    sort?: string;
-    page?: number;
-  }>;
-  params: Promise<{ id: string }>;
-}
-
 interface QueryParams {
   query?: string;
   sort?: string;
@@ -95,4 +86,13 @@ interface UpdateAccountStatusParams {
 
 interface UpdateBookParams extends BookParams {
   bookId: string;
+}
+
+interface PageProps {
+  searchParams: Promise<{
+    query?: string;
+    sort?: string;
+    page?: number;
+  }>;
+  params: Promise<{ id: string }>;
 }
