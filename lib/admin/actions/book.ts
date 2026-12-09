@@ -3,6 +3,7 @@ import { books, borrowRecords, users } from "@/database/schema";
 import { db } from "@/database/drizzle";
 
 import { and, asc, count, desc, eq, getTableColumns, ilike, or } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 const ITEMS_PER_PAGE = 20;
 
 
@@ -194,4 +195,10 @@ export async function getBorrowRecords({
       error: "Something went wrong while fetching borrow records.",
     };
   }
+}
+
+export async function deleteBook({id}: {id: string}){
+  // in future must delete assets related to the book before delete it. => all function in one transaction
+  await db.delete(books).where(eq(books.id, id));
+  revalidatePath("/admin/books");
 }

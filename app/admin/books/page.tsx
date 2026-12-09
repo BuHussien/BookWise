@@ -5,17 +5,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import BookCover from "@/components/BookCover";
 import { Button } from "@/components/ui/button";
 import Pagination from "@/components/Pagination";
+import { deleteBook, getBooks } from "@/lib/admin/actions/book";
+import DeleteBookButton from "@/components/admin/DeleteBookButton";
 
-import { getBooks } from "@/lib/admin/actions/book";
 
-const Page = async ({ searchParams }: PageProps) => {
+
+const Page = async ({ searchParams }: PageProps<"/admin/books">) => {
   const { query, sort, page } = await searchParams;
-
-  const { data: allBooks, metadata } = await getBooks({
-    query,
-    sort,
-    page,
-  });
+  const { data: allBooks, metadata } = await getBooks({ query, sort, page });
 
   return (
     <section className="w-full rounded-2xl bg-white p-7">
@@ -45,11 +42,7 @@ const Page = async ({ searchParams }: PageProps) => {
                 <TableRow key={book.id} className="border-b-dark-100/5">
                   <TableCell className="py-5 font-medium">
                     <div className="flex w-96 flex-row items-center gap-2 text-sm font-semibold text-dark-400">
-                      <BookCover
-                        variant="extraSmall"
-                        coverImg={book.coverUrl}
-                        coverColor={book.coverColor}
-                      />
+                      <BookCover variant="extraSmall" coverImg={book.coverUrl} coverColor={book.coverColor}/>
                       <p className="flex-1">{book.title}</p>
                     </div>
                   </TableCell>
@@ -69,24 +62,10 @@ const Page = async ({ searchParams }: PageProps) => {
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-row items-center gap-3.5">
-                      <Link
-                        href={`/admin/books/${book.id}/edit`}
-                        className="relative size-5"
-                      >
-                        <Image
-                          src="/icons/admin/edit.svg"
-                          fill
-                          className="object-contain"
-                          alt="edit"
-                        />
+                      <Link href={`/admin/books/${book.id}/edit`} className="relative size-5">
+                        <Image src="/icons/admin/edit.svg" fill className="object-contain" alt="edit" />
                       </Link>
-                      <Image
-                        src="/icons/admin/trash.svg"
-                        width={20}
-                        height={20}
-                        className="object-contain"
-                        alt="delete"
-                      />
+                      <DeleteBookButton id={book.id} />
                     </div>
                   </TableCell>
                 </TableRow>

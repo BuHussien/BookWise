@@ -83,6 +83,10 @@ interface UpdateAccountStatusParams {
   userId: string;
   status: "PENDING" | "APPROVED" | "REJECTED";
 }
+interface UpdateAccountRoleParams {
+  userId: string;
+  role: "ADMIN" | "USER";
+}
 
 interface UpdateBookParams extends BookParams {
   bookId: string;
