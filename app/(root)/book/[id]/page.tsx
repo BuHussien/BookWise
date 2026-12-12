@@ -8,6 +8,7 @@ import BookOverview from "@/components/BookOverview";
 import { auth } from "@/auth";
 import { db } from "@/database/drizzle";
 import { books } from "@/database/schema";
+import { connection } from "next/server";
 interface PageProps {
   searchParams: Promise<{
     query?: string;
@@ -17,6 +18,7 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 const Page = async ({ params }: PageProps) => {
+  await connection();
   const id = (await params).id;
   const session = await auth();
 
