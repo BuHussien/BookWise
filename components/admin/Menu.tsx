@@ -2,15 +2,9 @@
 import { useState, useTransition } from "react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, DropdownMenuGroup } from "../ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { changeRole } from "@/lib/admin/actions/user";
 import { toast } from "../ui/toast";
 
-type EditableRole = "ADMIN" | "USER";
-const EDITABLE_ROLES: readonly EditableRole[] = ["ADMIN", "USER"];
-
-const isEditableRole = (value: string): value is EditableRole => (EDITABLE_ROLES as readonly string[]).includes(value);
-
-interface MenuItem {
+export interface MenuItem {
   value: string;
   label: string;
   bgColor: string;
@@ -21,32 +15,26 @@ interface Props {
   label: string;
   initialValue: string;
   items: MenuItem[];
-  userId: string;
+  onSelect: (value: string) => Promise<void>;
 }
 
-const Menu = ({ userId, label, initialValue, items }: Props) => {
+const Menu = ({ label, initialValue, items, onSelect }: Props) => {
   const [activeItem, setActiveItem] = useState(initialValue);
   const [isPending, startTransition] = useTransition();
 
   const handleItemClick = (value: string) => {
-    if (!userId) {
-      toast.add({ title: "Role not changed", description: "An error occurred while updating the role." });
-      return;
-    }
-
-    const role = value.toUpperCase();
-    if (!isEditableRole(role) || value === activeItem) return;
+    if (value === activeItem) return;
 
     const previous = activeItem;
     setActiveItem(value);
 
     startTransition(async () => {
       try {
-        await changeRole({ userId, role });
-        toast.add({ title: "Role changed", description: "Role changed successfully." });
+        await onSelect(value);
+        toast.add({ title: "Saved", description: `${label} updated.` });
       } catch {
         setActiveItem(previous);
-        toast.add({ title: "Role not changed", description: "An error occurred while updating the role." });
+        toast.add({ title: "Not saved", description: "Something went wrong. Try again." });
       }
     });
   };
