@@ -1,7 +1,7 @@
 const config = {
   env: {
     apiEndpoint: process.env.API_ENDPOINT!,
-    prodApiEndpoint: process.env.NEXT_PROD_API_ENDPOINT,
+    prodApiEndpoint: process.env.APP_URL,
     appUrl: process.env.APP_URL!,
     imagekit: {
       publicKey: process.env.IMAGEKIT_PUBLIC_KEY!,
