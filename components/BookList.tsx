@@ -1,16 +1,38 @@
 import BookCard from "./BookCard";
+import Sort from "./Sort";
 
-interface IProps {
-  title?: string;
-  books: Book[];
+interface Props {
+  title: string;
+  books: Book[] | BorrowedBook[];
+  isBorrowed?: boolean;
   containerClassName?: string;
+  showSorts?: boolean;
+  showNoResultBtn?: boolean;
 }
-const BookList = ({ title, books, containerClassName }: IProps) => {
+
+const BookList = ({
+  title,
+  books,
+  isBorrowed,
+  containerClassName,
+  showSorts = false,
+  showNoResultBtn = false,
+}: Props) => {
   return (
-    <section>
-      <h2 className="font-bebas-neue text-4xl text-light-100">Popular Books</h2>
+    <section className={containerClassName}>
+      <div className="flex flex-row items-center justify-between">
+        <h2 className="font-bebas-neue text-4xl text-light-100">{title}</h2>
+
+        {showSorts && <Sort />}
+      </div>
+
       <ul className="book-list">
-        {books.map((book) => ( <BookCard key={book.title} {...book} /> ))}
+        {books.length > 0 ? (
+          books.map((item) =>
+            <BookCard {...item} />
+        )) : (
+          <p>No Books</p>
+        )}
       </ul>
     </section>
   );
